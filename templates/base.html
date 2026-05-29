@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}P4 MVC académico{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Sistema académico Airflow + MVC</h1>
+      <p>PostgreSQL académico · SQLite autenticación</p>
+    </div>
+    {% if session.get('username') %}
+    <nav>
+      <a href="{{ url_for('main.index') }}">Inicio</a>
+      <a href="{{ url_for('profesores.list_') }}">Profesores</a>
+      <a href="{{ url_for('alumnos.list_') }}">Alumnos</a>
+      <a href="{{ url_for('asignaturas.list_') }}">Asignaturas</a>
+      <a href="{{ url_for('matriculas.list_') }}">Matrículas</a>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <button type="submit">Salir</button>
+      </form>
+    </nav>
+    {% endif %}
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

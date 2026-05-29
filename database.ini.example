@@ -1,0 +1,6 @@
+[postgresql]
+host=127.0.0.1
+port=5432
+dbname=bd_labo10
+user=alumno_bd
+password=TU_PASSWORD

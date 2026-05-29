@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Inicio · P4{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Panel principal</h2>
+  <p>La aplicación MVC se alimenta de dos bases preparadas por DAGs: PostgreSQL para datos académicos y SQLite para usuarios.</p>
+</section>
+<section class="grid two">
+  <div class="card">
+    <h3>Conteos actuales</h3>
+    <table>
+      <thead><tr><th>Tabla</th><th>Filas</th></tr></thead>
+      <tbody>
+      {% for table, count in counts %}
+        <tr><td>{{ table }}</td><td>{{ count }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Nueva matrícula</h3>
+    <form method="post" action="{{ url_for('matriculas.new') }}" class="stack-form">
+      <label>Alumno ID</label><input name="alumno_id" type="number" min="1" required>
+      <label>Asignatura ID</label><input name="asignatura_id" type="number" min="1" required>
+      <button type="submit">Matricular</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

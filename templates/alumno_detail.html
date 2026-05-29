@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Alumno · P4{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>{{ alumno.nombre }}</h2>
+  <p><strong>ID:</strong> {{ alumno.alumno_id }}</p>
+  <p><strong>Email:</strong> {{ alumno.email }}</p>
+  <p><strong>Asignaturas matriculadas:</strong> {{ aggregate.n_asignaturas }}</p>
+  <p><strong>Profesores distintos:</strong> {{ aggregate.n_profesores_distintos }}</p>
+</section>
+<section class="card">
+  <h3>Asignaturas del alumno</h3>
+  <table>
+    <thead><tr><th>ID</th><th>Asignatura</th><th>Profesor</th><th>Fecha matrícula</th></tr></thead>
+    <tbody>
+    {% for a in asignaturas %}
+      <tr><td>{{ a.asignatura_id }}</td><td>{{ a.asignatura_nombre }}</td><td>{{ a.profesor_nombre }}</td><td>{{ a.created_at }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Alumnos · P4{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Alumnos</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Nombre</th><th>Email</th><th>Matrículas</th><th>Detalle</th></tr></thead>
+    <tbody>
+    {% for a in alumnos %}
+      <tr>
+        <td>{{ a.alumno_id }}</td><td>{{ a.nombre }}</td><td>{{ a.email }}</td><td>{{ a.n_matriculas }}</td>
+        <td><a href="{{ url_for('alumnos.detail', alumno_id=a.alumno_id) }}">Ver</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

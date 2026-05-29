@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Matrículas · P4{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Nueva matrícula</h2>
+  <form method="post" action="{{ url_for('matriculas.new') }}" class="inline-form">
+    <label>Alumno ID</label><input name="alumno_id" type="number" min="1" required>
+    <label>Asignatura ID</label><input name="asignatura_id" type="number" min="1" required>
+    <button type="submit">Matricular</button>
+  </form>
+</section>
+<section class="card">
+  <h2>Matrículas</h2>
+  <table>
+    <thead><tr><th>Alumno</th><th>Asignatura</th><th>Profesor</th><th>Fecha</th><th>Detalle</th></tr></thead>
+    <tbody>
+    {% for m in matriculas %}
+      <tr>
+        <td>{{ m.alumno_id }} — {{ m.alumno_nombre }}</td>
+        <td>{{ m.asignatura_id }} — {{ m.asignatura_nombre }}</td>
+        <td>{{ m.profesor_nombre }}</td>
+        <td>{{ m.created_at }}</td>
+        <td><a href="{{ url_for('matriculas.detail', alumno_id=m.alumno_id, asignatura_id=m.asignatura_id) }}">Ver</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

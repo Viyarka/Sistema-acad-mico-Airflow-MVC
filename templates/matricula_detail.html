@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Matrícula · P4{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Detalle de matrícula</h2>
+  <p><strong>Alumno:</strong> {{ matricula.alumno_id }} — {{ matricula.alumno_nombre }}</p>
+  <p><strong>Asignatura:</strong> {{ matricula.asignatura_id }} — {{ matricula.asignatura_nombre }}</p>
+  <p><strong>Profesor:</strong> {{ matricula.profesor_nombre }}</p>
+  <p><strong>Fecha:</strong> {{ matricula.created_at }}</p>
+</section>
+{% endblock %}

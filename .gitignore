@@ -1,0 +1,37 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Configuración local y credenciales
+/database.ini
+*.env
+.env
+
+# Bases de datos locales generadas
+/auth.sqlite
+*.sqlite
+*.sqlite3
+*.db
+
+# Airflow local
+airflow.db
+airflow.cfg
+standalone_admin_password.txt
+logs/
+
+# VS Code y sistema
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Salidas temporales
+instance/
+*.log
